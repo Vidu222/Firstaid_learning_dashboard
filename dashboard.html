@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First-Aid Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="profile">
+            <div class="profile-circle"></div>
+
+            <div class="profile-text">
+                <small>WELCOME BACK</small>
+                <p class="username" id="sidebarName"></p>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="guideSearch" placeholder="Search guides...">
+        </div>
+
+
+
+        <nav class="nav">
+
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="quiz.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                Quiz
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+            <a href="Login.html" class="nav-item">
+                <span class="nav-icon">↳</span>
+                  Log Out
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom"></div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <h1>Hello!</h1>
+
+            <p>
+                Start Your First-Aid Learning Journey
+            </p>
+            <br>
+            <div class="warning-box">
+                ⚠️ <strong>Please keep in mind that this is not a substitute for professional medical care</strong>
+            </div>
+
+        </header>
+
+
+        <!-- QUIZ SCORES -->
+        <section class="score-grid">
+
+            <div class="score-card">
+
+                <div class="progress red">
+                    <span id="dailyPercentage">0%</span>
+                </div>
+
+                <h3>Quiz Score</h3>
+
+                <p id="dailyScore">0 correct today</p>
+
+            </div>
+
+            <div class="score-card">
+
+                <div class="progress olive">
+                    <span id="weeklyPercentage">0%</span>
+                </div>
+
+                <h3>Quiz Score</h3>
+
+                <p id="weeklyScore">0 correct this week</p>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="progress green">
+                    <span id="monthlyPercentage">0%</span>
+                </div>
+
+                <h3>Quiz Score</h3>
+
+                <p id="monthlyScore">0 correct this month</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FIRST-AID GUIDES HEADING -->
+        <div class="section-heading">
+
+            <h2>First-Aid Guides</h2>
+
+            <div class="section-line"></div>
+
+            <a href="error.html" class="view-all">View all</a>
+
+        </div>
+
+
+        <!-- GUIDE CARDS -->
+        <section class="guide-grid">
+
+            <!-- CPR -->
+        <a href="CPR.html" class="guide-link">
+            <article class="guide-card">
+
+                <div class="guide-icon">♡</div>
+
+                <div class="guide-content">
+
+                    <h3>CPR & Cardiac Arrest</h3>
+
+                    <p>
+                        Step by step chest compressions and rescue breaths
+                        for adults, children and infants.
+                    </p>
+
+                </div>
+
+                <span class="badge">
+                    Critical
+                </span>
+
+            </article>
+        </a>
+
+            <!-- CHOKING -->
+        <a href="Choking.html" class="guide-link">
+            <article class="guide-card">
+
+                <div class="guide-icon">☷</div>
+
+                <div class="guide-content">
+
+                    <h3>Choking Response</h3>
+
+                    <p>
+                        Abdominal thrusts and back blows to clear airway
+                        obstructions in conscious victims.
+                    </p>
+
+                </div>
+
+                <span class="badge">
+                    Critical
+                </span>
+
+            </article>
+        </a>
+
+            <!-- SHOCK -->
+        <a href="Shock.html" class="guide-link">
+            <article class="guide-card">
+
+                <div class="guide-icon">ϟ</div>
+
+                <div class="guide-content">
+
+                    <h3>Shock Management</h3>
+
+                    <p>
+                        Recognising Different types of shock 
+                        with immediate interventions.
+                    </p>
+
+                </div>
+
+                <span class="badge">
+                    Critical
+                </span>
+
+            </article>
+        </a>
+
+            <!-- BLEEDING -->
+        <a href="Bleeding.html" class="guide-link">
+            <article class="guide-card">
+
+                <div class="guide-icon">꧞ᰓ</div>
+
+                <div class="guide-content">
+
+                    <h3>Bleeding Control</h3>
+
+                    <p>
+                        Applying direct pressure, tourniquets, and wound
+                        packing for severe haemorrhage (excessive blood loss).
+                    </p>
+
+                </div>
+
+                <span class="badge severe">
+                    Severe
+                </span>
+
+            </article>
+        </a>
+
+        </section>
+
+    </main>
+    
+<script src="script.js"></script>
+<script src="scoreManager.js"></script>
+
+<script>
+function updateQuizScoreDisplay() {
+
+    function updateCard(results, scoreEl, percentEl, label) {
+        const correct = results.reduce((total, r) => total + r.score, 0);
+        const total = results.reduce((total, r) => total + r.total, 0);
+        const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        document.getElementById(scoreEl).textContent = `${correct} of ${total} correct ${label}`;
+        document.getElementById(percentEl).textContent = `${percentage}%`;
+    }
+
+    updateCard(getTodayScores(), "dailyScore", "dailyPercentage", "today");
+    updateCard(getWeekScores(), "weeklyScore", "weeklyPercentage", "this week");
+    updateCard(getMonthScores(), "monthlyScore", "monthlyPercentage", "this month");
+}
+
+updateQuizScoreDisplay();
+</script>
+
+</body>
+</html>

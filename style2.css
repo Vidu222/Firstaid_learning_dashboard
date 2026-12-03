@@ -1,0 +1,114 @@
+/* index1 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #202b10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.back-btn1 {
+    padding: 10px 18px;
+    background: rgb(218, 212, 163);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 18px;
+}
+
+/* Main Content */
+.content1 {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* First Aid Card */
+.fa-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    max-width: 700px;
+    width: 100%;
+}
+
+
+.priority {
+    background: #ff4d4d;
+    color: white;
+    padding: 8px 12px;
+    display: inline-block;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.top-priority {
+    background: #9c0606;
+    color: white;
+    padding: 8px 12px;
+    display: inline-block;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.warning-box {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Steps */
+.steps {
+    list-style: decimal;
+    padding-left: 20px;
+}
+
+.steps li {
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+/* Footer */
+.footer1 {
+    background: rgb(218, 212, 163);
+    color: #212020;
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+    position: relative;
+}
+
+
+/* index4- Search Bar */
+.skill-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.skill-card[style*="display: none"] {
+    transform: none;
+}
+

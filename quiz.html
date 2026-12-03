@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>First-Aid Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="profile">
+            <div class="profile-circle"></div>
+            <div class="profile-text">
+                <small>WELCOME BACK</small>
+                <p class="username" id="sidebarName"></p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-item"><span class="nav-icon">▦</span>Dashboard</a>
+            <a href="quiz.html" class="nav-item active"><span class="nav-icon">▣</span>Quiz</a>
+            <a href="Settings.html" class="nav-item"><span class="nav-icon">⚙</span>Settings</a>
+            <a href="Login.html" class="nav-item"><span class="nav-icon">↳</span>Log Out</a>
+        </nav>
+
+        <div class="sidebar-bottom"></div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- PAGE TITLE -->
+        <header class="quiz-header">
+            <h1>Quiz</h1>
+            <div class="quiz-header-line"></div>
+        </header>
+
+
+        <!-- LEVEL SELECTION -->
+        <section class="quiz-box">
+            <div class="level-grid">
+
+                <!-- BEGINNER -->
+                <div class="level-card">
+                    <h2>Beginner</h2>
+                    <div class="plant">🌱</div>
+                    <button class="test-button" onclick="startBeginnerQuiz()">Take Your Test</button>
+                </div>
+
+                <!-- SEMI PRO -->
+                <div class="level-card">
+                    <h2>Semi-pro</h2>
+                    <div class="plant">🌿</div>
+                    <button class="test-button" onclick="startIntermediateQuiz()">Take Your Test</button>
+                </div>
+
+                <!-- PRO -->
+                <div class="level-card">
+                    <h2>Pro</h2>
+                    <div class="plant">🌳</div>
+                    <button class="test-button" onclick="startAdvancedQuiz()">Take Your Test</button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE QUIZ AREA (Semi-pro only) -->
+        <section id="interactiveQuiz" style="display:none; margin-top:20px;">
+            <h2 id="quizQuestion"></h2>
+            <div id="quizOptions"></div>
+        </section>
+
+
+        <!-- BOTTOM CONTENT -->
+        <section class="quiz-bottom">
+
+            <div>
+                <!-- SCORE -->
+                <div class="quiz-score-card">
+                    <div class="large-progress">
+                    <span id="weeklyPercentage">0%</span>
+                    </div>
+                    <div class="quiz-score-text">
+                        <h3>Quiz Score</h3>
+                    <p id="weeklyScore">0 correct this week</p>
+                    </div>
+                </div>
+
+                <!-- MOTIVATION -->
+                <div class="motivation">
+                    <p>You can do it</p>
+                </div>
+            </div>
+
+            <!-- RECOMMENDATIONS -->
+            <div class="recommendations">
+                <h2>You might wanna try...</h2>
+            <div class="recommendation">
+            <a href="CPR.html" class="guide-link">
+                    <div class="rec-icon">♡</div>
+                    <div class="rec-text">
+                        <h3>CPR & Cardiac Arrest</h3>
+                        <p>Step by step chest compressions and rescue breaths for adults, children and infants.</p>
+                    </div>
+                    <span class="rec-badge">Critical</span>
+                </a>
+            </div>
+            <div class="recommendation">
+            <a href="Shock.html" class="guide-link">
+                    <div class="rec-icon">ϟ</div>
+                    <div class="rec-text">
+                        <h3>Shock Management</h3>
+                        <p>Recognising Different types of shock with immediate interventions.</p>
+                    </div>
+                    <span class="rec-badge">Critical</span>
+                </a>
+            </div>
+                <a href="dashboard.html" class="rec-view">View all</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="scoreManager.js"></script>
+    <script src="quiz_beginner.js"></script>
+    <script src="quiz_intermediate.js"></script>
+    <script src="quiz_advanced.js"></script>
+
+<script>
+
+function updateQuizScoreDisplay() {
+
+    const weekScores = getWeekScores();
+
+    const weekCorrect =
+        getWeekScore();
+
+
+    const weekTotal =
+        weekScores.reduce(function(total, result) {
+
+            return total + result.total;
+
+        }, 0);
+
+
+    let percentage = 0;
+
+    if (weekTotal > 0) {
+
+        percentage =
+            Math.round(
+                (weekCorrect / weekTotal) * 100
+            );
+
+    }
+}
+
+
+function updateQuizScoreDisplay() {
+
+//Weekly score
+    document.getElementById("weeklyScore")
+        .textContent =
+        `${weekCorrect} of ${weekTotal} correct this week`;
+
+
+    document.getElementById("weeklyPercentage")
+        .textContent =
+        `${percentage}%`;
+
+//Monthly score
+    const monthlyScores = getMonthScores();
+
+    const monthCorrect =
+        getMonthScore();
+
+
+    const monthTotal =
+        monthlyScores.reduce(function(total, result) {
+
+            return total + result.total;
+
+        }, 0);
+
+
+    let percentage = 0;
+
+    if (monthTotal > 0) {
+
+        percentage =
+            Math.round(
+                (monthCorrect / monthTotal) * 100
+            );
+
+    }
+
+
+    document.getElementById("monthlyScore")
+        .textContent =
+        `${monthCorrect} of ${monthTotal} correct this month`;
+
+
+    document.getElementById("monthlyPercentage")
+        .textContent =
+        `${percentage}%`;
+
+}
+
+updateQuizScoreDisplay();
+
+
+function updateQuizScoreDisplay() {
+
+    const weeklyResults =
+        getWeekScores();
+
+    const correct =
+        weeklyResults.reduce(
+            function(total, result) {
+
+                return total + result.score;
+
+            },
+            0
+        );
+
+    const total =
+        weeklyResults.reduce(
+            function(total, result) {
+
+                return total + result.total;
+
+            },
+            0
+        );
+
+
+    let percentage = 0;
+
+
+    if (total > 0) {
+
+        percentage =
+            Math.round(
+                (correct / total) * 100
+            );
+
+    }
+
+    document.getElementById(
+        "weeklyScore"
+    ).textContent =
+        `${correct} of ${total} correct this week`;
+
+
+    document.getElementById(
+        "weeklyPercentage"
+    ).textContent =
+        `${percentage}%`;
+}
+
+updateQuizScoreDisplay();
+</script>
+
+</body>
+
+</html>
